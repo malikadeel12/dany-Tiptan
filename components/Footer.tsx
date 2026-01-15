@@ -134,6 +134,9 @@ export default function Footer() {
           <p>
             &copy; {new Date().getFullYear()} GT Home Solutions LLC | Dr. Danny L. Tipton - Iron Key Realty. All rights reserved.
           </p>
+          <p className="mt-2 text-white/40 text-sm">
+            Crafted with care by <a href="https://tritaniumglobal.com" target="_blank" rel="noopener noreferrer" className="text-action-green hover:text-action-green/80 transition-colors">Tritanium Global</a>
+          </p>
         </motion.div>
       </div>
     </footer>

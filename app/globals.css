@@ -74,10 +74,24 @@
   
   body {
     @apply font-secondary text-college-navy antialiased;
+    letter-spacing: 0.02em;
   }
   
   h1, h2, h3 {
     @apply font-primary;
+    letter-spacing: 0.03em;
+  }
+  
+  h4, h5, h6 {
+    letter-spacing: 0.025em;
+  }
+  
+  p, span, a, li {
+    letter-spacing: 0.015em;
+  }
+  
+  button {
+    letter-spacing: 0.04em;
   }
 }
 

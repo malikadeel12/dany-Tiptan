@@ -6,11 +6,13 @@ import { FaPhone, FaEnvelope, FaInstagram, FaLinkedin, FaBars, FaTimes } from 'r
 import { useTheme } from 'next-themes';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const { resolvedTheme } = useTheme();
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,7 +30,6 @@ export default function Navbar() {
     { name: 'Financing', href: '/financing' },
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
-    { name: 'Contact', href: '/contact' },
   ];
 
   return (
@@ -68,44 +69,34 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation - Moved to Right */}
-          <div className="hidden lg:flex items-center space-x-4 ml-auto mr-6">
-            {navLinks.map((link, index) => (
-              <Link key={link.name} href={link.href}>
-                <motion.div
-                  initial={{ y: -20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group relative font-medium transition-colors duration-300 text-charcoal hover:text-action-green cursor-pointer"
-                >
-                  {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-action-green transition-all duration-300 group-hover:w-full"></span>
-                </motion.div>
-              </Link>
-            ))}
-          </div>
-
-          {/* Contact Info */}
-          <div className="hidden lg:flex items-center space-x-6">
-            <motion.a
-              href="tel:816-809-8298"
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 0.3, delay: 0.8 }}
-              className="flex items-center space-x-2 text-action-green hover:text-action-green/80 font-medium"
-            >
-              <FaPhone />
-              <span>(816) 809-8298</span>
-            </motion.a>
+          <div className="hidden lg:flex items-center space-x-4 ml-auto">
+            {navLinks.map((link, index) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link key={link.name} href={link.href}>
+                  <motion.div
+                    initial={{ y: -20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    className={`group relative font-medium transition-colors duration-300 cursor-pointer ${isActive ? 'text-action-green' : 'text-charcoal hover:text-action-green'}`}
+                  >
+                    {link.name}
+                    <span className={`absolute -bottom-1 left-0 h-0.5 bg-action-green transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
+                  </motion.div>
+                </Link>
+              );
+            })}
             <motion.a
               href="/contact"
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ duration: 0.3, delay: 1 }}
-              className="bg-action-green border-2 border-action-green text-white hover:bg-action-green/90 hover:border-action-green/90 font-medium px-6 py-2.5 rounded-lg transition-all duration-300"
+              className="bg-action-green border-2 border-action-green text-white hover:bg-action-green/90 hover:border-action-green/90 font-medium px-6 py-2.5 rounded-lg transition-all duration-300 ml-4"
             >
               Contact Us
             </motion.a>
           </div>
+
 
           {/* Mobile Menu Button */}
           <motion.button

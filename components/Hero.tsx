@@ -57,8 +57,10 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="space-y-3"
             >
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-primary font-bold text-college-navy leading-[1.1]">
-                Your Trusted Real Estate Expert in Kansas & Missouri
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-primary font-bold text-college-navy leading-[1.2]">
+                Your Trusted Real<br />
+                Estate Expert in<br />
+                <span className="mt-1 inline-block">Kansas & Missouri</span>
               </h1>
               <div className="w-20 h-1 bg-action-green"></div>
               <p className="text-lg md:text-xl font-secondary font-semibold text-college-navy/90">

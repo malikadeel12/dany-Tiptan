@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 export default function Hero() {
-  const dannyImage = '/dany.jpg';
+  const dannyImage = '/about.png';
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', reason: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 

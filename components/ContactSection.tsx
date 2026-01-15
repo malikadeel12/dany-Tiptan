@@ -145,7 +145,7 @@ export default function ContactSection() {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="space-y-6"
+            className="space-y-6 flex flex-col justify-center"
           >
             <div>
               <h2 className="text-xl font-bold text-college-navy mb-4">Get in Touch</h2>

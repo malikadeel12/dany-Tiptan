@@ -38,7 +38,7 @@ export default function BuyerPageTemplate({ title, subtitle, whoIsThisFor, chall
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-10"
+          className="text-center mb-10 pt-8"
         >
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-primary font-bold text-college-navy mb-3">
             {title}
